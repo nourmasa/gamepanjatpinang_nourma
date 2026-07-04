@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Panjat Pinang Matematika</title>
+    <!-- Font ramah anak tebal dan membulat, serta font latin (Dancing Script) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-bg: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --purple-grad: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+            --green-grad: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+            --orange-grad: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+            --red-grad: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+            --text-dark: #1e293b;
+            --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
+            --shadow-3d: 0 8px 0px rgba(0,0,0,0.15);
+            --radius-big: 35px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--primary-bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-dark);
+        }
+
+        /* App Container */
+        #app {
+            width: 100%;
+            max-width: 1200px;
+            height: 100vh;
+            max-height: 800px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 4px solid rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-big);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Screens */
+        .screen {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .screen.active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            color: #1e3a8a;
+            text-shadow: 3px 3px 0 #fff;
+            margin-bottom: 5px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .subtitle {
+            font-size: 1.8rem;
+            color: #334155;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            border: none;
+            border-radius: var(--radius-big);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0px rgba(0,0,0,0.15) !important;
+        }
+
+        /* Screen 1: Operations */
+        .grid-ops {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 600px;
+        }
+        .btn-op {
+            background: var(--purple-grad);
+            color: white;
+            font-size: 2rem;
+            padding: 25px;
+            box-shadow: 0 8px 0px #7e22ce, var(--shadow-soft);
+            gap: 15px;
+        }
+        .btn-op .icon { font-size: 2.5rem; filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.2)); }
+
+        .btn-back {
+            background: white;
+            color: #64748b;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 20px;
+            margin-top: 40px;
+            box-shadow: 0 6px 0px #cbd5e1;
+        }
+
+        /* Screen 2: Levels */
+        .level-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+        .btn-lvl {
+            padding: 20px;
+            color: white;
+            font-size: 1.8rem;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .btn-lvl.beginner { background: var(--green-grad); box-shadow: 0 8px 0px #15803d; }
+        .btn-lvl.amateur { background: var(--orange-grad); box-shadow: 0 8px 0px #c2410c; }
+        .btn-lvl.pro { background: var(--red-grad); box-shadow: 0 8px 0px #b91c1c; }
+        .btn-lvl span.desc { font-size: 1.1rem; font-weight: 400; opacity: 0.9; }
+        .btn-lvl span.stars { font-size: 1.5rem; letter-spacing: 5px; margin-top: 5px;}
+
+        /* Screen 3: Gameplay */
+        .game-layout {
+            display: flex;
+            width: 100%;
+            height: 90%;
+            gap: 20px;
+        }
+        .player-panel {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: var(--radius-big);
+            padding: 20px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 4px solid white;
+        }
+        
+        .p1-title { color: #dc2626; font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; }
+        .p2-title { color: #2563eb; font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; }
+        
+        .counter {
+            background: #f1f5f9;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 10px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            width: 100%;
+            padding: 10px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            border: 3px solid #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .btn-hint {
+            background: linear-gradient(45deg, #fef08a, #fde047);
+            border: 2px solid #eab308;
+            color: #854d0e;
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 0px #ca8a04;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-hint:active { transform: translateY(4px); box-shadow: 0 0px 0px #ca8a04; }
+
+        .answer-box {
+            background: white;
+            width: 100%;
+            height: 60px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            border: 3px dashed #94a3b8;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+            flex-grow: 1;
+        }
+        .btn-key {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #334155;
+            box-shadow: 0 5px 0px #cbd5e1;
+            padding: 5px;
+        }
+        .btn-key.red { background: #fee2e2; color: #dc2626; border-color: #fca5a5; box-shadow: 0 5px 0px #f87171;}
+        .btn-key.blue { background: #dbeafe; color: #2563eb; border-color: #93c5fd; box-shadow: 0 5px 0px #60a5fa;}
+
+        /* Center: Poles */
+        .center-stage {
+            flex: 0.8;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding-bottom: 30px;
+            padding-top: 75px;
+            background: rgba(255,255,255,0.4);
+            border-radius: var(--radius-big);
+            border: 4px solid white;
+        }
+        .pole-wrapper {
+            position: relative;
+            width: 60px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        
+        .pole {
+            width: 25px;
+            height: 85%;
+            background: linear-gradient(90deg, #166534 0%, #22c55e 40%, #15803d 100%);
+            border-radius: 15px 15px 0 0;
+            position: relative;
+            z-index: 1;
+            box-shadow: inset -5px 0 10px rgba(0,0,0,0.2);
+        }
+
+        .pole-top {
+            position: absolute;
+            top: 10%;
+            width: 100px;
+            height: 25px;
+            background: linear-gradient(180deg, #854d0e, #a16207);
+            border-radius: 50px;
+            z-index: 2;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+        }
+
+        .flag {
+            position: absolute;
+            top: 3%;
+            width: 40px;
+            height: 25px;
+            background: linear-gradient(180deg, red 50%, white 50%);
+            z-index: 3;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            border: 1px solid #ccc;
+        }
+
+        .prizes {
+            position: absolute;
+            top: 13%;
+            width: 120px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 2rem;
+            z-index: 4;
+            filter: drop-shadow(2px 4px 2px rgba(0,0,0,0.2));
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+        @keyframes sway {
+            from { transform: rotate(-5deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        .climber {
+            position: absolute;
+            bottom: 0%;
+            font-size: 3.5rem;
+            z-index: 5;
+            transition: bottom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+        }
+
+        .instruction {
+            position: absolute;
+            top: 15px;
+            width: 90%;
+            background: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: 2px dashed #93c5fd;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            z-index: 10;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Screen 4: Result */
+        .result-card {
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            z-index: 10;
+            border: 5px solid #f8fafc;
+        }
+        .winner-icon { font-size: 6rem; margin-bottom: 10px; }
+        .winner-title { font-size: 3rem; color: #1e293b; margin-bottom: 30px; }
+        
+        .result-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .btn-result {
+            padding: 15px 30px;
+            font-size: 1.4rem;
+            color: white;
+            box-shadow: 0 6px 0px rgba(0,0,0,0.15);
+        }
+        .btn-again { background: var(--green-grad); }
+        .btn-home { background: var(--purple-grad); }
+
+        /* Confetti */
+        .confetti-piece {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #fcd34d;
+            top: -20px;
+            z-index: 1;
+            border-radius: 4px;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(1000px) rotate(720deg); }
+        }
+
+        /* --- FITUR TAMBAHAN (Tombol Global, Watermark & Dekorasi) --- */
+        .top-controls {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .btn-ctrl {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            box-shadow: 0 6px 0px #cbd5e1;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .btn-ctrl:active { transform: translateY(4px); box-shadow: none; }
+
+        .watermark {
+            position: absolute;
+            bottom: 25px;
+            right: 40px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ec4899, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 100;
+            pointer-events: none;
+            transform: rotate(-10deg);
+            filter: drop-shadow(3px 4px 2px rgba(255,255,255,0.9));
+        }
+
+        .scenery {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .sun {
+            position: absolute;
+            top: 40px;
+            right: 120px;
+            width: 100px;
+            height: 100px;
+            background: #fef08a;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #fde047;
+        }
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.9;
+            box-shadow: var(--shadow-soft);
+        }
+        .c1 { width: 140px; height: 50px; top: 60px; left: 10%; }
+        .c1::before { content:''; position:absolute; width:70px; height:70px; background:white; border-radius:50%; top:-35px; left:20px; }
+        .c1::after { content:''; position:absolute; width:50px; height:50px; background:white; border-radius:50%; top:-20px; left:75px; }
+        
+        .c2 { width: 120px; height: 40px; top: 120px; right: 25%; }
+        .c2::before { content:''; position:absolute; width:60px; height:60px; background:white; border-radius:50%; top:-30px; left:15px; }
+        .c2::after { content:''; position:absolute; width:40px; height:40px; background:white; border-radius:50%; top:-15px; left:65px; }
+
+        /* Elemen Dekorasi Baru (Benda Terbang & Simbol) */
+        .decor-float {
+            position: absolute;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.8;
+        }
+        .math-sym { font-size: 3.5rem; font-weight: 700; color: rgba(255,255,255,0.7); animation: float 6s ease-in-out infinite; text-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .ms1 { top: 15%; left: 8%; animation-delay: 0s; }
+        .ms2 { top: 60%; left: 12%; animation-delay: 1.5s; }
+        .ms3 { top: 25%; right: 10%; animation-delay: 3s; }
+        .ms4 { top: 65%; right: 8%; animation-delay: 4.5s; }
+
+        .balloon { font-size: 3.5rem; animation: floatUp 18s linear infinite; }
+        .b1 { left: 20%; bottom: -100px; animation-delay: 2s; }
+        .b2 { right: 25%; bottom: -100px; animation-delay: 10s; }
+
+        .bird { font-size: 2.5rem; animation: flyRight 25s linear infinite; }
+        .brd1 { top: 80px; left: -100px; animation-delay: 0s; }
+        .brd2 { top: 150px; left: -100px; animation-delay: 12s; transform: scale(0.8); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(-10deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-200px) rotate(10deg); opacity: 0; }
+        }
+        @keyframes flyRight {
+            0% { transform: translateX(-10vw) scaleX(1); opacity: 0; }
+            5% { opacity: 1; }
+            95% { opacity: 1; }
+            100% { transform: translateX(110vw) scaleX(1); opacity: 0; }
+        }
+
+        .grass {
+            position: absolute;
+            bottom: -5px;
+            width: 110%;
+            height: 45px;
+            background: var(--green-grad);
+            border-radius: 50% 50% 0 0;
+            z-index: 6;
+            left: -5%;
+            box-shadow: inset 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .bush {
+            position: absolute;
+            bottom: 0;
+            width: 120px;
+            height: 60px;
+            background: #15803d;
+            border-radius: 60px 60px 0 0;
+            z-index: 5;
+        }
+
+        /* Bunga di rumput */
+        .flower { position: absolute; font-size: 1.5rem; z-index: 7; bottom: 15px; animation: sway 3s ease-in-out infinite alternate; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2)); }
+        .f1 { left: 15%; animation-delay: 0s; }
+        .f2 { left: 45%; animation-delay: 1s; animation-direction: alternate-reverse; }
+        .f3 { right: 15%; animation-delay: 0.5s; }
+
+        /* Gemini AI Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 4px solid #fde047;
+            position: relative;
+        }
+        .modal-title {
+            font-size: 1.8rem;
+            color: #854d0e;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .modal-text {
+            font-size: 1.2rem;
+            color: #334155;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .btn-close {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 0px #b91c1c;
+        }
+        .btn-close:active { transform: translateY(4px); box-shadow: none; }
+        
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #eab308;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Responsive adjustments for smaller tablets */
+        @media (max-width: 900px) {
+            .game-layout { gap: 10px; }
+            .question-box { font-size: 1.6rem; padding: 10px; }
+            .answer-box { font-size: 1.8rem; height: 50px; }
+            .btn-key { font-size: 1.4rem; padding: 5px;}
+            h1 { font-size: 2.5rem; }
+            .center-stage { flex: 0.6; gap: 20px; }
+            .watermark { font-size: 2.5rem; bottom: 15px; right: 20px;}
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    
+    <!-- Audio BGM -->
+    <audio id="bgm" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-times-158.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Dekorasi Latar (Matahari, Awan, Semak) -->
+    <div class="scenery">
+        <div class="sun"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        
+        <!-- Simbol Matematika & Benda Terbang -->
+        <div class="decor-float math-sym ms1">➕</div>
+        <div class="decor-float math-sym ms2">✖️</div>
+        <div class="decor-float math-sym ms3">➗</div>
+        <div class="decor-float math-sym ms4">➖</div>
+        
+        <div class="decor-float balloon b1">🎈</div>
+        <div class="decor-float balloon b2">🎈</div>
+        <div class="decor-float bird brd1">🐦</div>
+        <div class="decor-float bird brd2">🐦</div>
+
+        <div class="bush" style="left: 5%;"></div>
+        <div class="bush" style="right: 5%; transform: scale(0.8);"></div>
+    </div>
+
+    <!-- Tombol Global -->
+    <div class="top-controls">
+        <button class="btn-ctrl" onclick="goHome()" title="Home">🏠</button>
+        <button class="btn-ctrl" onclick="toggleFullscreen()" title="Fullscreen">🔲</button>
+        <button class="btn-ctrl" onclick="toggleAudio()" id="btn-audio" title="Audio">🔇</button>
+    </div>
+
+    <!-- Watermark -->
+    <div class="watermark">Bu Guru Nourma</div>
+    
+    <!-- SCREEN 1: PILIH OPERASI -->
+    <div id="screen-ops" class="screen active">
+        <h1>Panjat Pinang<br>Matematika</h1>
+        <div class="subtitle">Pilih Jenis Operasi</div>
+        
+        <div class="grid-ops">
+            <button class="btn btn-op" onclick="selectOp('+')">
+                <span class="icon">➕</span> Penjumlahan
+            </button>
+            <button class="btn btn-op" onclick="selectOp('-')">
+                <span class="icon">➖</span> Pengurangan
+            </button>
+            <button class="btn btn-op" onclick="selectOp('x')">
+                <span class="icon">✖️</span> Perkalian
+            </button>
+            <button class="btn btn-op" onclick="selectOp('÷')">
+                <span class="icon">➗</span> Pembagian
+            </button>
+        </div>
+        <!-- Tombol kembali (refresh halaman) -->
+        <button class="btn btn-back" onclick="location.reload()">← Kembali ke Awal</button>
+    </div>
+
+    <!-- SCREEN 2: PILIH LEVEL -->
+    <div id="screen-lvl" class="screen">
+        <h1>Pilih Level Kesulitan</h1>
+        <div class="subtitle" id="lvl-subtitle">Mode: Penjumlahan</div>
+        
+        <div class="level-container">
+            <button class="btn btn-lvl beginner" onclick="startGame('beginner')">
+                Beginner
+                <span class="desc">1 Digit + 1 Digit</span>
+                <span class="stars">⭐</span>
+            </button>
+            <button class="btn btn-lvl amateur" onclick="startGame('amateur')">
+                Amateur
+                <span class="desc">1 Digit & 2 Digit (Mixed)</span>
+                <span class="stars">⭐⭐</span>
+            </button>
+            <button class="btn btn-lvl pro" onclick="startGame('pro')">
+                Pro
+                <span class="desc">2 Digit & 2 Digit</span>
+                <span class="stars">⭐⭐⭐</span>
+            </button>
+        </div>
+        <button class="btn btn-back" onclick="navTo('screen-ops')">← Kembali</button>
+    </div>
+
+    <!-- SCREEN 3: GAMEPLAY -->
+    <div id="screen-game" class="screen">
+        <div class="game-layout">
+            
+            <!-- Player 1 (Kiri) -->
+            <div class="player-panel">
+                <div class="p1-title">🔴 Pemain 1</div>
+                <div class="counter" id="p1-counter">Benar: 0/7</div>
+                <div class="question-box" id="p1-q">? + ? = ?</div>
+                
+                <!-- Gemini Hint Button P1 -->
+                <button class="btn-hint" onclick="getAIHint(1)">✨ Bantuan Bu Guru</button>
+                
+                <div class="answer-box" id="p1-ans"></div>
+                <div class="keypad">
+                    <button class="btn btn-key" onclick="inputKey(1, '1')">1</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '2')">2</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '3')">3</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '4')">4</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '5')">5</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '6')">6</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '7')">7</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '8')">8</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '9')">9</button>
+                    <button class="btn btn-key red" onclick="inputKey(1, 'C')">C</button>
+                    <button class="btn btn-key" onclick="inputKey(1, '0')">0</button>
+                    <button class="btn btn-key blue" onclick="checkAns(1)">Go</button>
+                </div>
+            </div>
+
+            <!-- Center Stage (Tiang) -->
+            <div class="center-stage">
+                <!-- Instruksi dipindah ke atas agar tidak tertutup -->
+                <div class="instruction">Jawab soal untuk memanjat! (7 benar untuk menang)</div>
+
+                <!-- Tambahan Rumput -->
+                <div class="grass">
+                    <!-- Bunga Hiasan -->
+                    <div class="flower f1">🌸</div>
+                    <div class="flower f2">🌼</div>
+                    <div class="flower f3">🌷</div>
+                </div>
+
+                <!-- Tiang P1 -->
+                <div class="pole-wrapper">
+                    <div class="flag"></div>
+                    <div class="pole-top"></div>
+                    <div class="prizes"><span>👕</span><span>🎁</span></div>
+                    <div class="pole"></div>
+                    <div class="climber" id="p1-climber" style="bottom: 0%;">👦🏻</div>
+                </div>
+                <!-- Tiang P2 -->
+                <div class="pole-wrapper">
+                    <div class="flag"></div>
+                    <div class="pole-top"></div>
+                    <div class="prizes"><span>🎸</span><span>👟</span></div>
+                    <div class="pole"></div>
+                    <div class="climber" id="p2-climber" style="bottom: 0%;">👦🏽</div>
+                </div>
+            </div>
+
+            <!-- Player 2 (Kanan) -->
+            <div class="player-panel">
+                <div class="p2-title">🔵 Pemain 2</div>
+                <div class="counter" id="p2-counter">Benar: 0/7</div>
+                <div class="question-box" id="p2-q">? + ? = ?</div>
+                
+                <!-- Gemini Hint Button P2 -->
+                <button class="btn-hint" onclick="getAIHint(2)">✨ Bantuan Bu Guru</button>
+
+                <div class="answer-box" id="p2-ans"></div>
+                <div class="keypad">
+                    <button class="btn btn-key" onclick="inputKey(2, '1')">1</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '2')">2</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '3')">3</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '4')">4</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '5')">5</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '6')">6</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '7')">7</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '8')">8</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '9')">9</button>
+                    <button class="btn btn-key red" onclick="inputKey(2, 'C')">C</button>
+                    <button class="btn btn-key" onclick="inputKey(2, '0')">0</button>
+                    <button class="btn btn-key blue" onclick="checkAns(2)">Go</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SCREEN 4: RESULT -->
+    <div id="screen-result" class="screen">
+        <div class="result-card">
+            <div class="winner-icon" id="win-icon">🏆</div>
+            <div class="winner-title" id="win-title">Pemain Menang!</div>
+            <div class="result-actions">
+                <button class="btn btn-result btn-again" onclick="restartGame()">Main Lagi</button>
+                <button class="btn btn-result btn-home" onclick="navTo('screen-ops'); clearConfetti();">Home</button>
+            </div>
+        </div>
+        <div id="confetti-layer" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden;"></div>
+    </div>
+
+    <!-- MODAL GEMINI AI HINT -->
+    <div class="modal-overlay" id="hint-modal">
+        <div class="modal-content">
+            <div class="modal-title">✨ Petunjuk Bu Guru ✨</div>
+            <div class="modal-text" id="hint-text">
+                <div class="loader"></div>
+                <p>Memanggil Bu Guru Nourma sebentar ya...</p>
+            </div>
+            <button class="btn-close" onclick="closeModal()">Tutup & Lanjut</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Game State & Gemini API Config
+    const apiKey = ""; // Dibiarkan kosong sesuai instruksi lingkungan.
+    let currentOp = '+';
+    let currentLvl = 'beginner';
+    const MAX_SCORE = 7;
+    
+    // Simpan 'currentQ' untuk API Gemini mengetahui soal yang sedang dikerjakan.
+    let state = {
+        1: { score: 0, ansText: '', correctAnswer: 0, currentQ: {} },
+        2: { score: 0, ansText: '', correctAnswer: 0, currentQ: {} }
+    };
+
+    // --- LOGIKA AUDIO & GLOBAL CONTROLS ---
+    let isAudioPlaying = false;
+    const bgm = document.getElementById('bgm');
+
+    function toggleAudio() {
+        if (isAudioPlaying) {
+            bgm.pause();
+            document.getElementById('btn-audio').innerText = '🔇';
+        } else {
+            bgm.play().catch(e => console.log("Interaksi user diperlukan untuk memutar audio.", e));
+            document.getElementById('btn-audio').innerText = '🔊';
+        }
+        isAudioPlaying = !isAudioPlaying;
+    }
+
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => {
+                console.log(`Error attempting to enable fullscreen: ${err.message}`);
+            });
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    }
+
+    function goHome() {
+        clearConfetti();
+        navTo('screen-ops');
+    }
+
+    // --- LOGIKA GAMEPLAY UTAMA ---
+    function navTo(screenId) {
+        document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function selectOp(op) {
+        currentOp = op;
+        let opName = "Penjumlahan";
+        if(op === '-') opName = "Pengurangan";
+        if(op === 'x') opName = "Perkalian";
+        if(op === '÷') opName = "Pembagian";
+        
+        document.getElementById('lvl-subtitle').innerText = "Mode: " + opName;
+        
+        const descs = document.querySelectorAll('.btn-lvl .desc');
+        if(op === '÷' || op === 'x') {
+            descs[0].innerText = "Tabel 1 - 9";
+            descs[1].innerText = "Tabel Campuran Sedang";
+            descs[2].innerText = "Tabel Lanjutan (Pro)";
+        } else {
+            descs[0].innerText = "1 Digit & 1 Digit";
+            descs[1].innerText = "1 Digit & 2 Digit (Campur)";
+            descs[2].innerText = "2 Digit & 2 Digit";
+        }
+        navTo('screen-lvl');
+    }
+
+    function startGame(lvl) {
+        currentLvl = lvl;
+        state[1] = { score: 0, ansText: '', correctAnswer: 0, currentQ: {} };
+        state[2] = { score: 0, ansText: '', correctAnswer: 0, currentQ: {} };
+        
+        genQuestion(1);
+        genQuestion(2);
+        updateUI(1);
+        updateUI(2);
+        
+        navTo('screen-game');
+    }
+
+    function rand(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function genQuestion(p) {
+        let n1, n2, ans;
+        
+        if (currentLvl === 'beginner') {
+            if (currentOp === '÷') {
+                n2 = rand(2, 9); ans = rand(1, 9); n1 = n2 * ans;
+            } else if (currentOp === 'x') {
+                n1 = rand(1, 9); n2 = rand(1, 9);
+            } else {
+                n1 = rand(1, 9); n2 = rand(1, 9);
+            }
+        } 
+        else if (currentLvl === 'amateur') {
+            if (currentOp === '÷') {
+                n2 = rand(2, 9); ans = rand(10, 25); n1 = n2 * ans;
+            } else if (currentOp === 'x') {
+                n1 = rand(1, 9); n2 = rand(10, 20);
+                if(Math.random() > 0.5) [n1, n2] = [n2, n1];
+            } else {
+                n1 = rand(1, 9); n2 = rand(10, 99);
+                if(Math.random() > 0.5) [n1, n2] = [n2, n1];
+            }
+        } 
+        else { // pro
+            if (currentOp === '÷') {
+                n2 = rand(10, 50); ans = rand(2, 15); n1 = n2 * ans;
+            } else if (currentOp === 'x') {
+                n1 = rand(10, 25); n2 = rand(10, 25);
+            } else {
+                n1 = rand(10, 99); n2 = rand(10, 99);
+            }
+        }
+
+        if (currentOp === '-') {
+            if (n1 < n2) [n1, n2] = [n2, n1];
+        }
+
+        if (currentOp === '+') ans = n1 + n2;
+        else if (currentOp === '-') ans = n1 - n2;
+        else if (currentOp === 'x') ans = n1 * n2;
+
+        // Simpan data soal untuk keperluan LLM API
+        state[p].correctAnswer = ans;
+        state[p].ansText = '';
+        state[p].currentQ = { n1, n2, op: currentOp, ans };
+        
+        let displayOp = currentOp;
+        document.getElementById(`p${p}-q`).innerText = `${n1} ${displayOp} ${n2} = ?`;
+        document.getElementById(`p${p}-ans`).innerText = '';
+    }
+
+    function inputKey(p, key) {
+        if (key === 'C') {
+            state[p].ansText = '';
+        } else {
+            if (state[p].ansText.length < 4) {
+                state[p].ansText += key;
+            }
+        }
+        document.getElementById(`p${p}-ans`).innerText = state[p].ansText;
+    }
+
+    function checkAns(p) {
+        const playerAns = parseInt(state[p].ansText);
+        const ansBox = document.getElementById(`p${p}-ans`);
+        
+        if (!isNaN(playerAns) && playerAns === state[p].correctAnswer) {
+            state[p].score++;
+            ansBox.style.backgroundColor = '#bbf7d0'; 
+            
+            if (state[p].score >= MAX_SCORE) {
+                updateUI(p);
+                setTimeout(() => triggerWin(p), 400); 
+                return;
+            }
+        } else {
+            ansBox.style.backgroundColor = '#fecaca'; 
+        }
+
+        setTimeout(() => {
+            ansBox.style.backgroundColor = 'white';
+            genQuestion(p);
+            updateUI(p);
+        }, 350);
+    }
+
+    function updateUI(p) {
+        document.getElementById(`p${p}-counter`).innerText = `Benar: ${state[p].score}/${MAX_SCORE}`;
+        const climbPercent = (state[p].score / MAX_SCORE) * 75;
+        document.getElementById(`p${p}-climber`).style.bottom = `${climbPercent}%`;
+    }
+
+    function triggerWin(winner) {
+        const title = winner === 1 ? "🔴 Pemain 1 Menang!" : "🔵 Pemain 2 Menang!";
+        const icon = winner === 1 ? "👦🏻🎉" : "👦🏽🎉";
+        
+        document.getElementById('win-title').innerText = title;
+        document.getElementById('win-title').style.color = winner === 1 ? '#dc2626' : '#2563eb';
+        document.getElementById('win-icon').innerText = icon;
+        
+        navTo('screen-result');
+        launchConfetti();
+    }
+
+    function restartGame() {
+        clearConfetti();
+        startGame(currentLvl);
+    }
+
+    let confettiInterval;
+    function launchConfetti() {
+        const layer = document.getElementById('confetti-layer');
+        const colors = ['#fca5a5', '#86efac', '#93c5fd', '#fcd34d', '#c084fc'];
+        
+        confettiInterval = setInterval(() => {
+            const conf = document.createElement('div');
+            conf.classList.add('confetti-piece');
+            conf.style.left = Math.random() * 100 + '%';
+            conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            conf.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            layer.appendChild(conf);
+            setTimeout(() => conf.remove(), 5000);
+        }, 100);
+    }
+
+    function clearConfetti() {
+        clearInterval(confettiInterval);
+        document.getElementById('confetti-layer').innerHTML = '';
+    }
+
+    // --- GEMINI LLM API INTEGRATION ---
+    // Fungsi Wrapper dengan Exponential Backoff (Coba ulang jika gagal)
+    async function fetchWithRetry(url, options, retries = 5) {
+        const delays = [1000, 2000, 4000, 8000, 16000];
+        for (let i = 0; i < retries; i++) {
+            try {
+                const res = await fetch(url, options);
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                return await res.json();
+            } catch (err) {
+                if (i === retries - 1) throw err;
+                await new Promise(resolve => setTimeout(resolve, delays[i]));
+            }
+        }
+    }
+
+    // Fungsi Utama Memanggil LLM
+    async function getAIHint(playerNum) {
+        const modal = document.getElementById('hint-modal');
+        const hintText = document.getElementById('hint-text');
+        
+        // Tampilkan modal dan animasi loading
+        modal.style.display = 'flex';
+        hintText.innerHTML = '<div class="loader"></div><p>Sebentar ya nak, Bu Guru sedang berpikir... ✨</p>';
+
+        // Data soal yang sedang dikerjakan pemain ini
+        const q = state[playerNum].currentQ;
+        const opString = q.op === 'x' ? 'dikali' : q.op === '÷' ? 'dibagi' : q.op === '+' ? 'ditambah' : 'dikurang';
+        
+        // Buat instruksi prompt kepada LLM
+        const userPrompt = `Murid saya anak SD sedang kebingungan menyelesaikan soal matematika ini: ${q.n1} ${opString} ${q.n2} = ?. 
+        Tolong berikan petunjuk (hint) cara mudah menghitungnya secara bertahap atau membayangkannya (misal dengan benda). 
+        ATURAN PENTING: JANGAN PERNAH memberikan jawaban akhirnya secara langsung (jawaban akhirnya adalah ${q.ans}).
+        Gunakan gaya bahasa santai, ceria, dan memotivasi maksimal 3-4 kalimat pendek.`;
+
+        const systemPrompt = "Anda adalah Bu Guru Nourma, seorang guru Sekolah Dasar (SD) yang sangat ramah, penyabar, ceria, dan selalu menyemangati murid-muridnya saat belajar berhitung.";
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        try {
+            const result = await fetchWithRetry(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: userPrompt }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                })
+            });
+
+            // Ekstrak respons teks dari Gemini
+            const textResponse = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            
+            if(textResponse) {
+                hintText.innerHTML = `<p>${textResponse}</p>`;
+            } else {
+                throw new Error("No text response");
+            }
+
+        } catch (error) {
+            console.error("Gagal mendapatkan hint AI:", error);
+            hintText.innerHTML = `<p>Ups, koneksi ke Bu Guru terputus. Coba hitung pelan-pelan pakai jarimu, kamu pasti bisa! 💪</p>`;
+        }
+    }
+
+    // Fungsi menutup modal
+    function closeModal() {
+        document.getElementById('hint-modal').style.display = 'none';
+    }
+
+</script>
+
+</body>
+</html>
